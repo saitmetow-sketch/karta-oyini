@@ -12,7 +12,6 @@
             font-family: sans-serif;
         }
 
-        /* Yuqori panel */
         .header {
             background-color: #262626;
             padding: 15px;
@@ -38,12 +37,43 @@
             margin-right: 10px;
         }
 
-        /* Asosiy qism va Do'stlar paneli */
         .container {
             padding: 20px;
             display: flex;
             flex-direction: column;
             gap: 20px;
+        }
+
+        /* O'yinlar bo'limi */
+        .games-box {
+            background-color: #262626;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .game-card {
+            background: #0f5132;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            opacity: 0.9;
+        }
+
+        .play-btn {
+            background-color: #ffcc00;
+            color: black;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
         }
 
         .friends-box {
@@ -72,7 +102,6 @@
             cursor: pointer;
         }
 
-        /* Profil oynasi */
         #profile-modal {
             display: none;
             position: fixed;
@@ -103,7 +132,6 @@
 </head>
 <body>
 
-    <!-- Yuqori panel -->
     <div class="header">
         <div class="profile-btn" onclick="showProfile()">
             <div class="avatar"></div>
@@ -112,12 +140,23 @@
                 <div style="font-size: 11px; color: #aaa;">ID: 12345 | Lvl: 1</div>
             </div>
         </div>
-        <div>💰 0 Tanga</div>
+        <div>💰 1,000 Tanga</div>
     </div>
 
-    <!-- Asosiy ekran -->
     <div class="container">
-        <!-- Do'stlar va Jamoaga taklif qilish bo'limi -->
+        <!-- O'yinlar stoli: Durak Na Dengi -->
+        <div class="games-box">
+            <h3>🃏 O'yin stollari</h3>
+            <div class="game-card">
+                <div>
+                    <b>Durak (Pulga / Stavka)</b>
+                    <div style="font-size: 12px; color: #d1e7dd;">Stavka: 100 Tanga</div>
+                </div>
+                <button class="play-btn" onclick="startDurakGame()">Kirish</button>
+            </div>
+        </div>
+
+        <!-- Do'stlar bo'limi -->
         <div class="friends-box">
             <h3>Do'stlar va Jamoa</h3>
             <input type="text" placeholder="ID orqali do'st qidirish..." style="width: 100%; padding: 8px; box-sizing: border-box; background: #1a1a1a; border: 1px solid #444; color: white; border-radius: 5px; margin-bottom: 10px;">
@@ -126,14 +165,9 @@
                 <span>Bek_UZ (Lvl 5)</span>
                 <button class="add-btn" onclick="inviteToTeam('Bek_UZ')">+</button>
             </div>
-            <div class="friend-item">
-                <span>Ali_777 (Lvl 3)</span>
-                <button class="add-btn" onclick="inviteToTeam('Ali_777')">+</button>
-            </div>
         </div>
     </div>
 
-    <!-- Profil oynasi -->
     <div id="profile-modal">
         <div class="modal-content">
             <h2>O'yinchi Profili</h2>
@@ -154,7 +188,9 @@
         function inviteToTeam(name) {
             alert(name + " jamoaga taklif qilindi!");
         }
+        function startDurakGame() {
+            alert("Durak stoli ochilmoqda! Tez orada karta tarqatish qismi qo'shiladi.");
+        }
     </script>
 </body>
 </html>
-
