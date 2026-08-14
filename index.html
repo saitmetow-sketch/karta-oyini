@@ -3,194 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mening O'yinim</title>
+    <title>Durak Card Game</title>
     <style>
+        /* Telefon yotiq bo'lishini ta'minlash uchun asosiy sozlama */
         body {
             margin: 0;
-            background-color: #1a1a1a;
+            background-color: #111;
             color: white;
-            font-family: sans-serif;
-        }
-
-        .header {
-            background-color: #262626;
-            padding: 15px;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .profile-btn {
-            background-color: #333;
-            padding: 8px 15px;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            cursor: pointer;
-        }
-
-        .avatar {
-            width: 30px;
-            height: 30px;
-            background-color: gold;
-            border-radius: 50%;
-            margin-right: 10px;
-        }
-
-        .container {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        /* O'yinlar bo'limi */
-        .games-box {
-            background-color: #262626;
-            padding: 15px;
-            border-radius: 10px;
-        }
-
-        .game-card {
-            background: #0f5132;
-            padding: 15px;
-            margin-top: 10px;
-            border-radius: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-        }
-
-        .game-card:hover {
-            opacity: 0.9;
-        }
-
-        .play-btn {
-            background-color: #ffcc00;
-            color: black;
-            border: none;
-            padding: 8px 15px;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .friends-box {
-            background-color: #262626;
-            padding: 15px;
-            border-radius: 10px;
-        }
-
-        .friend-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #333;
-            padding: 10px;
-            margin-top: 10px;
-            border-radius: 6px;
-        }
-
-        .add-btn {
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            padding: 5px 12px;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        #profile-modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
             justify-content: center;
             align-items: center;
+            height: 100vh;
         }
 
-        .modal-content {
-            background: #333;
-            padding: 25px;
-            border-radius: 10px;
+        /* Yuklanish ekrani (Splash Screen) */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            color: #111;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            transition: opacity 0.5s ease;
+        }
+
+        .logo-container {
             text-align: center;
-            width: 280px;
         }
 
-        .close-btn {
-            background: red;
-            color: white;
-            border: none;
-            padding: 8px 15px;
-            margin-top: 15px;
-            border-radius: 5px;
-            cursor: pointer;
+        .crown {
+            font-size: 40px;
+            color: #ff4d4d;
+        }
+
+        .game-title {
+            font-size: 36px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            background: linear-gradient(to bottom, #333, #000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 10px 0;
+        }
+
+        .loading-text {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        /* Asosiy o'yin menyusi (Yuklangandan keyin chiqadi) */
+        #game-main {
+            display: none;
+            text-align: center;
+        }
+
+        /* Agar telefon tik tursa, yotiq qilishni so'rovchi ogohlantirish */
+        @media screen and (orientation: portrait) {
+            #rotate-warning {
+                display: flex;
+            }
+        }
+        @media screen and (orientation: landscape) {
+            #rotate-warning {
+                display: none;
+            }
+        }
+
+        #rotate-warning {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
         }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <div class="profile-btn" onclick="showProfile()">
-            <div class="avatar"></div>
-            <div>
-                <div style="font-weight: bold;">O'yinchi</div>
-                <div style="font-size: 11px; color: #aaa;">ID: 12345 | Lvl: 1</div>
-            </div>
-        </div>
-        <div>💰 1,000 Tanga</div>
+    <!-- Telefonni yotiq qilish uchun ogohlantirish -->
+    <div id="rotate-warning">
+        <h2>📱 Iltimos, telefoningizni yotiq holatga keltiring!</h2>
+        <p>O'yin faqat yotiq rejimda ishlaydi.</p>
     </div>
 
-    <div class="container">
-        <!-- O'yinlar stoli: Durak Na Dengi -->
-        <div class="games-box">
-            <h3>🃏 O'yin stollari</h3>
-            <div class="game-card">
-                <div>
-                    <b>Durak (Pulga / Stavka)</b>
-                    <div style="font-size: 12px; color: #d1e7dd;">Stavka: 100 Tanga</div>
-                </div>
-                <button class="play-btn" onclick="startDurakGame()">Kirish</button>
-            </div>
+    <!-- Yuklanish oynasi (Splash Screen) -->
+    <div id="loading-screen">
+        <div class="logo-container">
+            <div class="crown">👑</div>
+            <div style="font-size: 50px;">♠️</div>
+            <div class="game-title">DURAK</div>
+            <div style="font-size: 18px; font-style: italic; color: #555;">Card Game</div>
         </div>
-
-        <!-- Do'stlar bo'limi -->
-        <div class="friends-box">
-            <h3>Do'stlar va Jamoa</h3>
-            <input type="text" placeholder="ID orqali do'st qidirish..." style="width: 100%; padding: 8px; box-sizing: border-box; background: #1a1a1a; border: 1px solid #444; color: white; border-radius: 5px; margin-bottom: 10px;">
-            
-            <div class="friend-item">
-                <span>Bek_UZ (Lvl 5)</span>
-                <button class="add-btn" onclick="inviteToTeam('Bek_UZ')">+</button>
-            </div>
-        </div>
+        <div class="loading-text">Loading...</div>
     </div>
 
-    <div id="profile-modal">
-        <div class="modal-content">
-            <h2>O'yinchi Profili</h2>
-            <p><b>Ism:</b> O'yinchi</p>
-            <p><b>ID:</b> 12345</p>
-            <p><b>Daraja:</b> 1</p>
-            <button class="close-btn" onclick="hideProfile()">Yopish</button>
-        </div>
+    <!-- Asosiy O'yin Oynasi -->
+    <div id="game-main">
+        <h1>Xush kelibsiz!</h1>
+        <p>O'yin stoli tez orada yuklanadi...</p>
     </div>
 
     <script>
-        function showProfile() {
-            document.getElementById('profile-modal').style.display = 'flex';
-        }
-        function hideProfile() {
-            document.getElementById('profile-modal').style.display = 'none';
-        }
-        function inviteToTeam(name) {
-            alert(name + " jamoaga taklif qilindi!");
-        }
-        function startDurakGame() {
-            alert("Durak stoli ochilmoqda! Tez orada karta tarqatish qismi qo'shiladi.");
-        }
+        // 2 sekunddan keyin yuklanish ekranini yo'qotib, asosiy oynani chiqarish
+        setTimeout(() => {
+            document.getElementById('loading-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('loading-screen').style.display = 'none';
+                document.getElementById('game-main').style.display = 'block';
+            }, 500);
+        }, 2500);
     </script>
+
 </body>
 </html>
