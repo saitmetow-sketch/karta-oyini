@@ -3,185 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karta O'yini - Lobi</title>
+    <title>Mening O'yinim</title>
     <style>
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #1a1a1a;
+            background-color: #1a1a1a;
             color: white;
+            font-family: sans-serif;
         }
+
+        /* Yuqori panel */
         .header {
+            background-color: #262626;
+            padding: 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 20px;
-            background: #262626;
         }
-        .profile-box {
+
+        .profile-btn {
+            background-color: #333;
+            padding: 10px;
+            border-radius: 20px;
             display: flex;
             align-items: center;
             cursor: pointer;
-            background: #333;
-            padding: 8px 15px;
-            border-radius: 30px;
         }
-        .profile-avatar {
-            width: 40px;
-            height: 40px;
-            background: #ffcc00;
+
+        .avatar {
+            width: 30px;
+            height: 30px;
+            background-color: gold;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: black;
             margin-right: 10px;
         }
-        .main-container {
-            display: flex;
-            flex-direction: column;
-            padding: 20px;
-            gap: 20px;
-        }
-        @media (min-width: 768px) {
-            .main-container {
-                flex-direction: row;
-            }
-        }
-        .games-section {
-            flex: 2;
-        }
-        .friends-section {
-            flex: 1;
-            background: #262626;
-            padding: 15px;
-            border-radius: 10px;
-        }
-        .game-card {
-            background: #333;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .game-card:hover {
-            background: #444;
-        }
-        .friend-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #333;
-            padding: 10px;
-            margin-bottom: 10px;
-            border-radius: 5px;
-        }
-        .add-btn {
-            background: #4CAF50;
-            color: white;
-            border: none;
-            padding: 5px 12px;
-            cursor: pointer;
-            border-radius: 4px;
-            font-weight: bold;
-        }
-        #profileModal {
+
+        /* Profil oynasi */
+        #profile-modal {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.7);
+            background: rgba(0,0,0,0.8);
             justify-content: center;
             align-items: center;
         }
+
         .modal-content {
             background: #333;
-            padding: 30px;
+            padding: 20px;
             border-radius: 10px;
             text-align: center;
-            width: 280px;
-        }
-        .close-btn {
-            background: red;
-            color: white;
-            border: none;
-            padding: 5px 10px;
-            cursor: pointer;
-            margin-top: 15px;
-            border-radius: 5px;
         }
     </style>
 </head>
 <body>
 
+    <!-- Yuqori panel -->
     <div class="header">
-        <div class="profile-box" onclick="openProfile()">
-            <div class="profile-avatar">O</div>
+        <div class="profile-btn" onclick="showProfile()">
+            <div class="avatar"></div>
             <div>
-                <div style="font-weight: bold;">O'yinchi_UZ</div>
-                <div style="font-size: 12px; color: #aaa;">ID: 849201 | Lvl: 12</div>
+                <div>O'yinchi</div>
+                <div style="font-size: 10px;">ID: 12345 | Lvl: 1</div>
             </div>
         </div>
-        <div>
-            <span>💰 5,000 Tanga</span>
-        </div>
+        <div>Tangalar: 0</div>
     </div>
 
-    <div class="main-container">
-        <div class="games-section">
-            <h2>Karta O'yinlarini Tanlang</h2>
-            <div class="game-card" onclick="selectGame('Durak')">
-                <h3>🃏 Durak (Ahmoq)</h3>
-                <p>Klassik va eng ommabop karta o'yini</p>
-            </div>
-            <div class="game-card" onclick="selectGame('21 Ochki')">
-                <h3>🎴 21 Ochki</h3>
-                <p>Tezkor va qiziqarli omad o'yini</p>
-            </div>
-        </div>
-
-        <div class="friends-section">
-            <h3>Do'stlar va Jamoa</h3>
-            <input type="text" placeholder="ID bo'yicha do'st qidirish..." style="width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box; background: #1a1a1a; border: 1px solid #444; color: white; border-radius: 4px;">
-            
-            <div id="friends-list">
-                <div class="friend-item">
-                    <span>Player_77 (Lvl 8)</span>
-                    <button class="add-btn" onclick="inviteToTeam('Player_77')">+</button>
-                </div>
-                <div class="friend-item">
-                    <span>Bek_UZ (Lvl 15)</span>
-                    <button class="add-btn" onclick="inviteToTeam('Bek_UZ')">+</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="profileModal">
+    <!-- Profil oynasi -->
+    <div id="profile-modal" onclick="hideProfile()">
         <div class="modal-content">
-            <h2>O'yinchi Profili</h2>
-            <p><b>Ism:</b> O'yinchi_UZ</p>
-            <p><b>ID raqam:</b> 849201</p>
-            <p><b>Daraja (Lvl):</b> 12</p>
-            <button class="close-btn" onclick="closeProfile()">Yopish</button>
+            <h2>Profil</h2>
+            <p>Ism: O'yinchi</p>
+            <p>ID: 12345</p>
+            <p>Daraja: 1</p>
         </div>
     </div>
 
     <script>
-        function openProfile() {
-            document.getElementById('profileModal').style.display = 'flex';
+        function showProfile() {
+            document.getElementById('profile-modal').style.display = 'flex';
         }
-        function closeProfile() {
-            document.getElementById('profileModal').style.display = 'none';
-        }
-        function selectGame(gameName) {
-            alert(gameName + " o'yini tanlandi!");
-        }
-        function inviteToTeam(friendName) {
-            alert(friendName + ' jamoaga taklif qilindi!');
+        function hideProfile() {
+            document.getElementById('profile-modal').style.display = 'none';
         }
     </script>
-
 </body>
 </html>
